@@ -1,14 +1,38 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import math
+import ussa1976
 
 from pathlib import Path
 from numerical_integrators import numerical_integration_methods
 from governing_equations import flat_earth_eom
+from tools.interpolators import fastInterp1
+from vehicles_models.sphere import spheres
 
 # Initialization
 BASE_DIR = Path(__file__).resolve().parent
 
+## Atmospheric data
+atmosphere = ussa1976.compute()
+
+## Get essential gravity and atmospheric data
+alt_m = atmosphere["z"].values
+rho_kgpm3 = atmosphere["rho"].values
+c_mps = atmosphere["cs"].values
+g_mps2 = ussa1976.core.compute_gravity(alt_m)
+
+## Atmosphere and gravity data
+amod = {"alt_m" : alt_m,\
+        "rho_kgpm3" : rho_kgpm3, \
+        "c_mps" : c_mps, \
+        "g_mps2" : g_mps2}
+
+## Define vehicle
+vmod = spheres.BowlingBall()
+
+print(f"The analytical terminal velocity is {vmod['Vterm_mps']:.2f} m/s.")
+
+'''
 ## Define vehicle (sphere for testing)
 r_sphere_m = 0.08
 m_sphere_kg = 5
@@ -20,9 +44,10 @@ amod = {"m_kg" : 5, \
         "Jx_b_kgm2" : J_sphere_kgm2, \
         "Jy_b_kgm2" : J_sphere_kgm2, \
         "Jz_b_kgm2" : J_sphere_kgm2}
+'''
 
 ## Initial Conditions
-u0_b_mps = 0
+u0_b_mps = 0.001
 v0_b_mps = 0
 w0_b_mps = 0
 
@@ -36,7 +61,7 @@ psi0_rad = 0*math.pi/180
 
 px0_n_m = 0
 py0_n_m = 0
-pz0_n_m = 0
+pz0_n_m = -30000
 
 ## Initial Conditions Array
 x0 = np.array([u0_b_mps, v0_b_mps, w0_b_mps, 
@@ -49,8 +74,8 @@ x0 = x0.transpose(); nx0 = x0.size
 
 ## Conditions
 t0_s = 0.0
-tf_s = 10.0
-h_s = 0.005
+tf_s = 185.0
+h_s = 0.01
 
 # Numerically Solve Governing Equations
 
@@ -62,9 +87,51 @@ x = np.zeros((nx0,nt_s))
 x[:,0] = x0;
 
 ## Forward Euler Integration
-t_s, x = numerical_integration_methods.forward_euler(flat_earth_eom.flat_earth_eom,t_s,x,h_s,amod)
+t_s, x = numerical_integration_methods.forward_euler(flat_earth_eom.flat_earth_eom,t_s,x,h_s,vmod,amod)
 
 # Post Processing
+
+## Airspeed
+True_Airspeed_mps = np.zeros((nt_s,1))
+for i, element in enumerate(t_s):
+    True_Airspeed_mps[i,0] = math.sqrt(x[0,i]**2 + x[1,i]**2 + [2,i]**2)
+
+## Altitude, speed of sound, and air density
+Altitude_m = np.zeros((nt_s,1))
+Cs_mps = np.zeros((nt_s,1))
+Rho_kgpm3 = np.zeros((nt_s,1))
+
+for i, element in enumerate(t_s):
+    Altitude_m[i,0] = -x[11,i]
+    Cs_mps[i,0] = fastInterp1(amod['alt_m'], amod['c_mps'], Altitude_m[i,0])
+    Rho_kgpm3[i,0] = fastInterp1(amod['alt_m'], amod['rho_kgpm3'], Altitude_m[i,0])
+
+## Angle of Attack
+Alpha_rad = np.zeros((nt_s,1))
+for i, element in enumerate(t_s):
+    if x[0,i] == 0 and x[2,i] == 0:
+        w_over_u = 0
+    else:
+        w_over_u = x[2,i]/x[0,i]
+
+    Alpha_rad[i,0] = math.atan(w_over_u)
+
+## Angle of Sideslip
+Beta_rad = np.zeros((nt_s,1))
+for i, element in enumerate(t_s):
+    if x[1,i] == 0 and True_Airspeed_mps[i,0] == 0:
+        v_over_VT = 0
+    else:
+        v_over_VT = x[1,i]/True_Airspeed_mps[i,0]
+
+    Beta_rad[i,0] = math.asin(v_over_VT)
+
+## Mach number
+Mach = np.zeros((nt_s,1))
+for i, element in enumerate(nt_s,1):
+    Mach[i,0] = True_Airspeed_mps[i,0]/Cs_mps[i,0]
+
+print(f"The numerical terminal velocity is {x[0,-1]:.2f} m/s.")
 
 ## Plot Data
 fig, axes = plt.subplots(2, 4, figsize = (10,6))
