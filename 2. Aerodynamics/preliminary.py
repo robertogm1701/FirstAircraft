@@ -12,10 +12,13 @@ Axes:
 All SI units unless noted.
 """
 
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.lines import Line2D
+
+BASE_DIR = Path(__file__).resolve().parent
 
 print("\n── Running Preliminary Desgin ──────────────────────────────")
 
@@ -226,7 +229,7 @@ ax.set_xlim(WS[0], WS_stall * 1.1)
 ax.set_ylim(0, 0.50)
 ax.set_xlabel("Wing Loading   W/S  [N/m²]", fontsize=11)
 ax.set_ylabel("Power Loading   W/P  [N/W]", fontsize=11)
-ax.set_title("VTOL Constraint Diagram (Matching Plot)\nPropeller-driven fixed-wing cruise mode",
+ax.set_title("Aircaft Constraint Diagram (Matching Plot)\nPropeller-driven fixed-wing",
              fontsize=13, pad=14, color="#e6edf3")
 ax.grid(True, which="both")
 ax.legend(loc="upper left", fontsize=9, framealpha=1,
@@ -248,8 +251,8 @@ ax2.spines["right"].set_color("#30363d")
 '''
 
 plt.tight_layout()
-plt.savefig("/home/sammelgro/Work/vtol/vtol_matching_plot.png", dpi=180,bbox_inches="tight", facecolor="#0d1117")
-print("Saved → vtol_matching_plot.png")
+plt.savefig(BASE_DIR / "plot.png", dpi=180,bbox_inches="tight", facecolor="#0d1117")
+print("Saved → plot.png")
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # 8. PRINT SUMMARY
