@@ -3,7 +3,7 @@ import numpy as np
 
 def flat_earth_eom(t,x,amod):
     # Preallocate left hand side of equations
-    dx = np.array((12,1))
+    dx = np.empty((12,), dtype=float)
 
     # Assign state variables
 
@@ -28,13 +28,13 @@ def flat_earth_eom(t,x,amod):
     pz_n_m = x[11]
 
     # Mass
-    m_kg = amod([m_kg])
+    m_kg = amod["m_kg"]
 
     # Moments of Inertia
-    Jxz_b_kgm2 = amod([Jxz_b_kgm2])
-    Jx_b_kgm2 = amod([Jx_b_kgm2])
-    Jy_b_kgm2 = amod([Jy_b_kgm2])
-    Jz_b_kgm2 = amod([Jz_b_kgm2])
+    Jxz_b_kgm2 = amod["Jxz_b_kgm2"]
+    Jx_b_kgm2 = amod["Jx_b_kgm2"]
+    Jy_b_kgm2 = amod["Jy_b_kgm2"]
+    Jz_b_kgm2 = amod["Jz_b_kgm2"]
 
     # Gravity
     gz_n_mps2 = 9.81
@@ -50,14 +50,14 @@ def flat_earth_eom(t,x,amod):
     gz_b_mps2 = math.cos(phi_rad) * math.cos(theta_rad) * gz_n_mps2
 
     # External forces
-    Fx_b_kgmps2 = []
-    Fy_b_kgmps2 = []
-    Fz_b_kgmps2 = []
+    Fx_b_kgmps2 = 0
+    Fy_b_kgmps2 = 0
+    Fz_b_kgmps2 = 0
 
     # External moments
-    l_b_kgm2ps2 = []
-    m_b_kgm2ps2 = []
-    n_b_kgm2ps2 = []
+    l_b_kgm2ps2 = 0
+    m_b_kgm2ps2 = 0
+    n_b_kgm2ps2 = 0
 
     # Translational Equations
     ## u
@@ -84,13 +84,18 @@ def flat_earth_eom(t,x,amod):
              Jxz_b_kgm2*l_b_kgm2ps2 + Jx_b_kgm2*n_b_kgm2ps2) / den
 
     # Kinematic Equations
-    dx[6] = []
-    dx[7] = []
-    dx[8] = []
+    ## phi
+    dx[6] = p_b_rps + math.sin(phi_rad)*math.tan(theta_rad)*q_b_rps + \
+                      math.cos(phi_rad)*math.tan(theta_rad)*r_b_rps
+    ## theta
+    dx[7] = math.cos(phi_rad)*q_b_rps - math.sin(phi_rad)*r_b_rps
+    ## psi
+    dx[8] = p_b_rps + math.sin(phi_rad)/math.cos(theta_rad)*q_b_rps + \
+                      math.cos(phi_rad)/math.cos(theta_rad)*r_b_rps
 
     # Position (Navigation) Equations
-    dx[9] = []
-    dx[10] = []
-    dx[11] = []
+    dx[9] = 0
+    dx[10] = 0
+    dx[11] = 0
 
     return dx
