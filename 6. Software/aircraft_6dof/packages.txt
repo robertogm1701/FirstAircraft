@@ -1,0 +1,7 @@
+conda install
+matplotlib.pyplot
+numpy
+math
+
+pip install
+ussa1976

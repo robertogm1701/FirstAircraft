@@ -59,12 +59,12 @@ def flat_earth_eom(t,x,vmod,amod):
     true_airspeed_mps = math.sqrt(u_b_mps**2 + v_b_mps**2 + w_b_mps**2)
     qbar_kgpms2 = 0.5*rho_interp_kgpm3*true_airspeed_mps**2
 
-    if u_b_mps == 0 and w_b_mps == 0:
+    if u_b_mps == 0 or w_b_mps == 0:
         w_over_u = 0
     else:
         w_over_u = w_b_mps/u_b_mps
 
-    if true_airspeed_mps == 0 and v_b_mps == 0:
+    if true_airspeed_mps == 0 or v_b_mps == 0:
         v_over_VT = 0
     else:
         v_over_VT = v_b_mps/true_airspeed_mps

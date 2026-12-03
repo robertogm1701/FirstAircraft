@@ -32,19 +32,6 @@ vmod = spheres.BowlingBall()
 
 print(f"The analytical terminal velocity is {vmod['Vterm_mps']:.2f} m/s.")
 
-'''
-## Define vehicle (sphere for testing)
-r_sphere_m = 0.08
-m_sphere_kg = 5
-J_sphere_kgm2 = 0.4*m_sphere_kg*r_sphere_m**2
-
-## Aircraft model properties
-amod = {"m_kg" : 5, \
-        "Jxz_b_kgm2" : 0, \
-        "Jx_b_kgm2" : J_sphere_kgm2, \
-        "Jy_b_kgm2" : J_sphere_kgm2, \
-        "Jz_b_kgm2" : J_sphere_kgm2}
-'''
 
 ## Initial Conditions
 u0_b_mps = 0.001
@@ -56,7 +43,7 @@ q0_b_rps = 0
 r0_b_rps = 0
 
 phi0_rad = 0*math.pi/180
-theta0_rad = 0*math.pi/180
+theta0_rad = -90*math.pi/180
 psi0_rad = 0*math.pi/180
 
 px0_n_m = 0
@@ -94,7 +81,7 @@ t_s, x = numerical_integration_methods.forward_euler(flat_earth_eom.flat_earth_e
 ## Airspeed
 True_Airspeed_mps = np.zeros((nt_s,1))
 for i, element in enumerate(t_s):
-    True_Airspeed_mps[i,0] = math.sqrt(x[0,i]**2 + x[1,i]**2 + [2,i]**2)
+    True_Airspeed_mps[i,0] = math.sqrt(x[0,i]**2 + x[1,i]**2 + x[2,i]**2)
 
 ## Altitude, speed of sound, and air density
 Altitude_m = np.zeros((nt_s,1))
@@ -128,7 +115,7 @@ for i, element in enumerate(t_s):
 
 ## Mach number
 Mach = np.zeros((nt_s,1))
-for i, element in enumerate(nt_s,1):
+for i, element in enumerate(t_s):
     Mach[i,0] = True_Airspeed_mps[i,0]/Cs_mps[i,0]
 
 print(f"The numerical terminal velocity is {x[0,-1]:.2f} m/s.")
