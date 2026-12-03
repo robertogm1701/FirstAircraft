@@ -48,13 +48,13 @@ psi0_rad = 0*math.pi/180
 
 px0_n_m = 0
 py0_n_m = 0
-pz0_n_m = -30000
+pz0_n_m = -10000
 
 ## Initial Conditions Array
 x0 = np.array([u0_b_mps, v0_b_mps, w0_b_mps, 
                p0_b_rps, q0_b_rps, r0_b_rps, 
                phi0_rad, theta0_rad, psi0_rad, 
-               px0_n_m, py0_n_m, py0_n_m])
+               px0_n_m, py0_n_m, pz0_n_m])
 
 ## Initial Conditions Column Vector
 x0 = x0.transpose(); nx0 = x0.size
@@ -121,8 +121,9 @@ for i, element in enumerate(t_s):
 print(f"The numerical terminal velocity is {x[0,-1]:.2f} m/s.")
 
 ## Plot Data
-fig, axes = plt.subplots(2, 4, figsize = (10,6))
+fig, axes = plt.subplots(3, 3, figsize = (10,6))
 fig.set_facecolor('black')
+fig.suptitle("Velocities and Angles", fontsize=14, color='white')
 
 ### Axial velocity u^b/CM/n
 axes[0,0].plot(t_s,x[0,:], color='yellow')
@@ -149,45 +150,72 @@ axes[0,2].set_facecolor('black')
 axes[0,2].tick_params(colors='white')
 
 ### Roll rate p^b_b/n
-axes[0,3].plot(t_s,x[3,:], color='yellow')
-axes[0,3].set_xlabel('Time [s]', color='white')
-axes[0,3].set_ylabel('p [r/s]', color='white')
-axes[0,3].grid(True)
-axes[0,3].set_facecolor('black')
-axes[0,3].tick_params(colors='white')
-
-### Pitch rate q^b_b/n
-axes[1,0].plot(t_s,x[4,:], color='yellow')
+axes[1,0].plot(t_s,x[3,:], color='yellow')
 axes[1,0].set_xlabel('Time [s]', color='white')
-axes[1,0].set_ylabel('q [r/s]', color='white')
+axes[1,0].set_ylabel('p [r/s]', color='white')
 axes[1,0].grid(True)
 axes[1,0].set_facecolor('black')
 axes[1,0].tick_params(colors='white')
 
-### Yaw rate r^b_b/n
-axes[1,1].plot(t_s,x[5,:], color='yellow')
+### Pitch rate q^b_b/n
+axes[1,1].plot(t_s,x[4,:], color='yellow')
 axes[1,1].set_xlabel('Time [s]', color='white')
-axes[1,1].set_ylabel('r [r/s]', color='white')
+axes[1,1].set_ylabel('q [r/s]', color='white')
 axes[1,1].grid(True)
 axes[1,1].set_facecolor('black')
 axes[1,1].tick_params(colors='white')
 
-### Roll angle phi
-axes[1,2].plot(t_s,x[6,:], color='yellow')
+### Yaw rate r^b_b/n
+axes[1,2].plot(t_s,x[5,:], color='yellow')
 axes[1,2].set_xlabel('Time [s]', color='white')
-axes[1,2].set_ylabel('Phi [rad]', color='white')
+axes[1,2].set_ylabel('r [r/s]', color='white')
 axes[1,2].grid(True)
 axes[1,2].set_facecolor('black')
 axes[1,2].tick_params(colors='white')
 
+### Roll angle phi
+axes[2,0].plot(t_s,x[6,:], color='yellow')
+axes[2,0].set_xlabel('Time [s]', color='white')
+axes[2,0].set_ylabel('Phi [rad]', color='white')
+axes[2,0].grid(True)
+axes[2,0].set_facecolor('black')
+axes[2,0].tick_params(colors='white')
+
 ### Pitch angle theta
-axes[1,3].plot(t_s,x[7,:], color='yellow')
-axes[1,3].set_xlabel('Time [s]', color='white')
-axes[1,3].set_ylabel('Theta [rad]', color='white')
-axes[1,3].grid(True)
-axes[1,3].set_facecolor('black')
-axes[1,3].tick_params(colors='white')
+axes[2,1].plot(t_s,x[7,:], color='yellow')
+axes[2,1].set_xlabel('Time [s]', color='white')
+axes[2,1].set_ylabel('Theta [rad]', color='white')
+axes[2,1].grid(True)
+axes[2,1].set_facecolor('black')
+axes[2,1].tick_params(colors='white')
+
+### yaw rate psi
+axes[2,2].plot(t_s,x[8,:], color='yellow')
+axes[2,2].set_xlabel('Time [s]', color='white')
+axes[2,2].set_ylabel('Psi [rad]', color='white')
+axes[2,2].grid(True)
+axes[2,2].set_facecolor('black')
+axes[2,2].tick_params(colors='white')
+
+fig1, axes1 = plt.subplots(1, 2, figsize = (10,6))
+fig1.set_facecolor('black')
+fig1.suptitle("Altitude and Density", fontsize=14, color='white')
+
+### Altitude
+axes1[0].plot(t_s,Altitude_m, color='yellow')
+axes1[0].set_xlabel('Time [s]', color='white')
+axes1[0].set_ylabel('Altitude (m)', color='white')
+axes1[0].grid(True)
+axes1[0].set_facecolor('black')
+axes1[0].tick_params(colors='white')
+
+axes1[1].plot(t_s,Rho_kgpm3, color='yellow')
+axes1[1].set_xlabel('Time [s]', color='white')
+axes1[1].set_ylabel('Rho (kg/m3)', color='white')
+axes1[1].grid(True)
+axes1[1].set_facecolor('black')
+axes1[1].tick_params(colors='white')
 
 plt.tight_layout()
-plt.savefig(BASE_DIR / "saved_figures/sphere_drop_test.png")
+#plt.savefig(BASE_DIR / "saved_figures/sphere_drop_test.png")
 plt.show()
