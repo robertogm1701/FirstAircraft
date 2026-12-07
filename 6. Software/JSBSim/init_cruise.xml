@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<initialize name="cruise">
+<latitude unit="DEG">  42.58 </latitude>
+<longitude unit="DEG"> -87.82 </longitude>
+<altitude unit="M"> 300 </altitude>
+<vt unit="M/S"> 18 </vt>
+<gamma unit="DEG"> 0 </gamma>
+<phi unit="DEG"> 0 </phi>
+<psi unit="DEG"> 90 </psi>
+</initialize>
