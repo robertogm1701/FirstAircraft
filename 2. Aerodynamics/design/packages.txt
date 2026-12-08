@@ -1,0 +1,2 @@
+conda install
+numpy matplotlib pandas

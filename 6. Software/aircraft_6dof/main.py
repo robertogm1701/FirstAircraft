@@ -120,7 +120,7 @@ for i, element in enumerate(t_s):
 
 print(f"The numerical terminal velocity is {x[0,-1]:.2f} m/s.")
 
-## Plot Data
+## Main Data
 fig, axes = plt.subplots(3, 3, figsize = (10,6))
 fig.set_facecolor('black')
 fig.suptitle("Velocities and Angles", fontsize=14, color='white')
@@ -197,24 +197,55 @@ axes[2,2].grid(True)
 axes[2,2].set_facecolor('black')
 axes[2,2].tick_params(colors='white')
 
+## Environment
 fig1, axes1 = plt.subplots(1, 2, figsize = (10,6))
 fig1.set_facecolor('black')
-fig1.suptitle("Altitude and Density", fontsize=14, color='white')
+fig1.suptitle("Environment", fontsize=14, color='white')
 
 ### Altitude
-axes1[0].plot(t_s,Altitude_m, color='yellow')
+axes1[0].plot(t_s,Altitude_m, color='pink')
 axes1[0].set_xlabel('Time [s]', color='white')
-axes1[0].set_ylabel('Altitude (m)', color='white')
+axes1[0].set_ylabel('Altitude [m]', color='white')
 axes1[0].grid(True)
 axes1[0].set_facecolor('black')
 axes1[0].tick_params(colors='white')
 
-axes1[1].plot(t_s,Rho_kgpm3, color='yellow')
+### Density
+axes1[1].plot(t_s,Rho_kgpm3, color='pink')
 axes1[1].set_xlabel('Time [s]', color='white')
-axes1[1].set_ylabel('Rho (kg/m3)', color='white')
+axes1[1].set_ylabel('Rho [kg/m3]', color='white')
 axes1[1].grid(True)
 axes1[1].set_facecolor('black')
 axes1[1].tick_params(colors='white')
+
+## Aerodynamic Data
+fig2, axes2 = plt.subplots(1, 3, figsize = (10,6))
+fig2.set_facecolor('black')
+fig2.suptitle("Aero Data", fontsize=14, color='white')
+
+### AoA
+axes2[0].plot(t_s,Alpha_rad, color='green')
+axes2[0].set_xlabel('Time [s]', color='white')
+axes2[0].set_ylabel('Alpha (rad)', color='white')
+axes2[0].grid(True)
+axes2[0].set_facecolor('black')
+axes2[0].tick_params(colors='white')
+
+### Sideslip
+axes2[1].plot(t_s,Beta_rad, color='green')
+axes2[1].set_xlabel('Time [s]', color='white')
+axes2[1].set_ylabel('Beta [rad])', color='white')
+axes2[1].grid(True)
+axes2[1].set_facecolor('black')
+axes2[1].tick_params(colors='white')
+
+### Mach
+axes2[2].plot(t_s,Mach, color='green')
+axes2[2].set_xlabel('Time [s]', color='white')
+axes2[2].set_ylabel('Mach', color='white')
+axes2[2].grid(True)
+axes2[2].set_facecolor('black')
+axes2[2].tick_params(colors='white')
 
 plt.tight_layout()
 #plt.savefig(BASE_DIR / "saved_figures/sphere_drop_test.png")
