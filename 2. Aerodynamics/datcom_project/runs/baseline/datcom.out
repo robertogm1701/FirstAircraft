@@ -1,0 +1,188 @@
+ THIS SOFTWARE AND ANY ACCOMPANYING DOCUMENTATION
+ IS RELEASED "AS IS".  THE U.S. GOVERNMENT MAKES NO
+ WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, CONCERNING
+ THIS SOFTWARE AND ANY ACCOMPANYING DOCUMENTATION,
+ INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF
+ MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+ IN NO EVENT WILL THE U.S. GOVERNMENT BE LIABLE FOR ANY
+ DAMAGES, INCLUDING LOST PROFITS, LOST SAVINGS OR OTHER
+ INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE 
+ USE, OR INABILITY TO USE, THIS SOFTWARE OR ANY
+ ACCOMPANYING DOCUMENTATION, EVEN IF INFORMED IN ADVANCE
+ OF THE POSSIBILITY OF SUCH DAMAGES.
+  ****************************************************
+  *    USAF STABILITY AND CONTROL  DIGITAL DATCOM    *
+  *    PROGRAM REV. JAN 96   DIRECT INQUIRIES TO:    *
+  *    WRIGHT LABORATORY  (WL/FIGC)  ATTN: W. BLAKE  *
+  *      WRIGHT PATTERSON AFB, OHIO  45433           *
+  *    PHONE (513) 255-6764,   FAX (513) 258-4054    *
+  ****************************************************
+ Preparing to start the big loop
+ At 1000
+1                         CONERR - INPUT ERROR CHECKING
+0 ERROR CODES - N* DENOTES THE NUMBER OF OCCURENCES OF EACH ERROR
+0 A - UNKNOWN VARIABLE NAME
+0 B - MISSING EQUAL SIGN FOLLOWING VARIABLE NAME
+0 C - NON-ARRAY VARIABLE HAS AN ARRAY ELEMENT DESIGNATION - (N)
+0 D - NON-ARRAY VARIABLE HAS MULTIPLE VALUES ASSIGNED
+0 E - ASSIGNED VALUES EXCEED ARRAY DIMENSION
+0 F - SYNTAX ERROR
+
+0******************************  INPUT DATA CARDS  ******************************
+
+ DIM M                                                                           
+ DERIV RAD                                                                       
+ DAMP                                                                            
+  $FLTCON NMACH=1.0,MACH(1)=0.1,NALT=1.0,ALT(1)=0.0,                             
+   NALPHA=9.0,ALSCHD(1)=-4.0,-2.0,0.0,2.0,4.0,6.0,8.0,10.0,12.0,                 
+   RNNUB(1)=1070000.0$                                                           
+  $OPTINS SREF=0.25,CBARR=0.2323,BLREF=1.2$                                      
+  $SYNTHS XCG=0.20,ZCG=0.0,XW=0.10,ZW=0.0,ALIW=0.0$                              
+  $WGPLNF CHRDR=0.3307,CHRDTP=0.0860,SSPN=0.6,SSPNE=0.6,                         
+   SAVSI=21.0,CHSTAT=0.0,TWISTA=0.0,TYPE=1.0$                                    
+ NACA-W-4-2412                                                                   
+ CASEID WING_ONLY                                                                
+ SAVE                                                                            
+ NEXT CASE                                                                       
+1          THE FOLLOWING IS A LIST OF ALL INPUT CARDS FOR THIS CASE.
+0
+ DIM M                                                                           
+ DERIV RAD                                                                       
+ DAMP                                                                            
+  $FLTCON NMACH=1.0,MACH(1)=0.1,NALT=1.0,ALT(1)=0.0,                             
+   NALPHA=9.0,ALSCHD(1)=-4.0,-2.0,0.0,2.0,4.0,6.0,8.0,10.0,12.0,                 
+   RNNUB(1)=1070000.0$                                                           
+  $OPTINS SREF=0.25,CBARR=0.2323,BLREF=1.2$                                      
+  $SYNTHS XCG=0.20,ZCG=0.0,XW=0.10,ZW=0.0,ALIW=0.0$                              
+  $WGPLNF CHRDR=0.3307,CHRDTP=0.0860,SSPN=0.6,SSPNE=0.6,                         
+   SAVSI=21.0,CHSTAT=0.0,TWISTA=0.0,TYPE=1.0$                                    
+ NACA-W-4-2412                                                                   
+ CASEID WING_ONLY                                                                
+ SAVE                                                                            
+ NEXT CASE                                                                       
+0 INPUT DIMENSIONS ARE IN M , SCALE FACTOR IS 1.0000
+
+ Return to main program from M01O01
+1                             AUTOMATED STABILITY AND CONTROL METHODS PER APRIL 1976 VERSION OF DATCOM   
+                                                        WING SECTION DEFINITION
+0                                 IDEAL ANGLE OF ATTACK =   0.25757 DEG.
+
+                              ZERO LIFT ANGLE OF ATTACK =  -1.87967 DEG.
+
+                                 IDEAL LIFT COEFFICIENT =   0.25602
+
+                  ZERO LIFT PITCHING MOMENT COEFFICIENT =  -0.05087
+
+                             MACH ZERO LIFT-CURVE-SLOPE =   0.09617 /DEG.
+
+                                    LEADING EDGE RADIUS =   0.01587 FRACTION CHORD
+
+                              MAXIMUM AIRFOIL THICKNESS =   0.12000 FRACTION CHORD
+
+                                                DELTA-Y =   3.16898 PERCENT CHORD
+
+
+0**** REYNOLDS NUMBER TOO LOW FOR THE AIRFOIL SECTION MODULE, SECTION CHARACTERISTICS BASED ON A VALUE OF 2.718E5 ***
+0                         MACH= 0.1000 LIFT-CURVE-SLOPE =   0.08798 /DEG.      XAC =   0.25886
+ Return to main program from M50O62
+ Return to main program from M02O02
+ Return to main program from M51O63
+1                               AUTOMATED STABILITY AND CONTROL METHODS PER APRIL 1976 VERSION OF DATCOM
+                                         CHARACTERISTICS AT ANGLE OF ATTACK AND IN SIDESLIP
+                                                      WING ALONE CONFIGURATION
+                                                             WING_ONLY
+ 
+ -----------------------  FLIGHT CONDITIONS  ------------------------           --------------  REFERENCE DIMENSIONS  ------------
+  MACH    ALTITUDE   VELOCITY    PRESSURE    TEMPERATURE     REYNOLDS             REF.      REFERENCE LENGTH   MOMENT REF. CENTER
+ NUMBER                                                       NUMBER              AREA       LONG.     LAT.     HORIZ      VERT
+              M        M/SEC      N/ M**2       DEG K         1/ M                M**2         M         M         M         M
+0 0.100       0.00      34.03   1.0133E+05     288.150     1.0700E+06             0.250      0.232     1.200     0.200     0.000
+0                                                               -------------------DERIVATIVE (PER RADIAN)-------------------
+0 ALPHA     CD       CL       CM       CN       CA       XCP        CLA          CMA          CYB          CNB          CLB
+0
+   -4.0    0.017   -0.144   -0.0025  -0.145    0.007    0.017    3.784E+00   -8.592E-01    5.510E-05    4.945E-04    9.936E-03
+   -2.0    0.014   -0.008   -0.0335  -0.008    0.014    3.966    3.897E+00   -8.860E-01    1.676E-07    1.355E-06    5.480E-04
+    0.0    0.016    0.128   -0.0643   0.128    0.016   -0.504    3.997E+00   -9.081E-01    4.321E-05    3.929E-04   -8.799E-03
+    2.0    0.023    0.271   -0.0969   0.272    0.013   -0.357    4.197E+00   -9.564E-01    1.945E-04    1.762E-03   -1.867E-02
+    4.0    0.035    0.421   -0.1311   0.422    0.006   -0.311    4.361E+00   -1.000E+00    4.686E-04    4.241E-03   -2.898E-02
+    6.0    0.053    0.576   -0.1667   0.578   -0.008   -0.289    4.487E+00   -1.039E+00    8.768E-04    7.931E-03   -3.964E-02
+    8.0    0.077    0.734   -0.2036   0.738   -0.026   -0.276    4.572E+00   -1.073E+00    1.426E-03    1.289E-02   -5.055E-02
+   10.0    0.108    0.895   -0.2416   0.900   -0.049   -0.269    4.578E+00   -1.093E+00    2.119E-03    1.916E-02   -6.162E-02
+   12.0    0.144    1.054   -0.2799   1.060   -0.078   -0.264    4.525E+00   -1.101E+00    2.938E-03    2.656E-02   -7.256E-02
+1                               AUTOMATED STABILITY AND CONTROL METHODS PER APRIL 1976 VERSION OF DATCOM
+                                                         DYNAMIC DERIVATIVES
+                                                      WING ALONE CONFIGURATION
+                                                             WING_ONLY
+ 
+ -----------------------  FLIGHT CONDITIONS  ------------------------           --------------  REFERENCE DIMENSIONS  ------------
+  MACH    ALTITUDE   VELOCITY    PRESSURE    TEMPERATURE     REYNOLDS             REF.      REFERENCE LENGTH   MOMENT REF. CENTER
+ NUMBER                                                       NUMBER              AREA       LONG.     LAT.     HORIZ      VERT
+              M        M/SEC      N/ M**2       DEG K         1/ M                M**2         M         M         M         M
+0 0.100       0.00      34.03   1.0133E+05     288.150     1.0700E+06             0.250      0.232     1.200     0.200     0.000
+                                                    DYNAMIC DERIVATIVES (PER RADIAN)
+0           -------PITCHING-------    -----ACCELERATION------    --------------ROLLING--------------    --------YAWING--------
+0   ALPHA       CLQ          CMQ           CLAD         CMAD         CLP          CYP          CNP          CNR          CLR
+0
+    -4.00    3.610E+00   -1.125E+00       NDM          NDM       -3.432E-01   -3.466E-03    7.334E-03   -5.211E-03   -3.516E-02
+    -2.00                                                        -3.415E-01   -1.896E-04    3.954E-04   -5.155E-03   -1.939E-03
+     0.00                                                        -3.504E-01    3.029E-03   -6.171E-03   -5.199E-03    3.114E-02
+     2.00                                                        -3.684E-01    6.321E-03   -1.229E-02   -5.352E-03    6.607E-02
+     4.00                                                        -3.837E-01    9.660E-03   -1.794E-02   -5.629E-03    1.026E-01
+     6.00                                                        -3.961E-01    1.306E-02   -2.337E-02   -6.042E-03    1.403E-01
+     8.00                                                        -4.055E-01    1.654E-02   -2.888E-02   -6.598E-03    1.789E-01
+    10.00                                                        -4.084E-01    2.020E-02   -3.547E-02   -7.299E-03    2.181E-01
+    12.00                                                        -4.068E-01    2.386E-02   -4.246E-02   -8.128E-03    2.568E-01
+0*** NDM PRINTED WHEN NO DATCOM METHODS EXIST
+ Return to main program from M57O71
+1          THE FOLLOWING IS A LIST OF ALL INPUT CARDS FOR THIS CASE.
+0
+0 INPUT DIMENSIONS ARE IN M , SCALE FACTOR IS 1.0000
+
+ Return to main program from M01O01
+1                             AUTOMATED STABILITY AND CONTROL METHODS PER APRIL 1976 VERSION OF DATCOM   
+                                                        WING SECTION DEFINITION
+0                                 IDEAL ANGLE OF ATTACK =   0.25757 DEG.
+
+                              ZERO LIFT ANGLE OF ATTACK =  -1.87967 DEG.
+
+                                 IDEAL LIFT COEFFICIENT =   0.25602
+
+                  ZERO LIFT PITCHING MOMENT COEFFICIENT =  -0.05087
+
+                             MACH ZERO LIFT-CURVE-SLOPE =   0.09617 /DEG.
+
+                                    LEADING EDGE RADIUS =   0.01587 FRACTION CHORD
+
+                              MAXIMUM AIRFOIL THICKNESS =   0.12000 FRACTION CHORD
+
+                                                DELTA-Y =   3.16898 PERCENT CHORD
+
+
+0**** REYNOLDS NUMBER TOO LOW FOR THE AIRFOIL SECTION MODULE, SECTION CHARACTERISTICS BASED ON A VALUE OF 2.718E5 ***
+0                         MACH= 0.1000 LIFT-CURVE-SLOPE =   0.08798 /DEG.      XAC =   0.25886
+ Return to main program from M50O62
+ Return to main program from M02O02
+ Return to main program from M51O63
+1                               AUTOMATED STABILITY AND CONTROL METHODS PER APRIL 1976 VERSION OF DATCOM
+                                         CHARACTERISTICS AT ANGLE OF ATTACK AND IN SIDESLIP
+                                                      WING ALONE CONFIGURATION
+ 
+ -----------------------  FLIGHT CONDITIONS  ------------------------           --------------  REFERENCE DIMENSIONS  ------------
+  MACH    ALTITUDE   VELOCITY    PRESSURE    TEMPERATURE     REYNOLDS             REF.      REFERENCE LENGTH   MOMENT REF. CENTER
+ NUMBER                                                       NUMBER              AREA       LONG.     LAT.     HORIZ      VERT
+              M        M/SEC      N/ M**2       DEG K         1/ M                M**2         M         M         M         M
+0 0.100       0.00      34.03   1.0133E+05     288.150     1.0700E+06             0.250      0.232     1.200     0.200     0.000
+0                                                               -------------------DERIVATIVE (PER RADIAN)-------------------
+0 ALPHA     CD       CL       CM       CN       CA       XCP        CLA          CMA          CYB          CNB          CLB
+0
+   -4.0    0.017   -0.144   -0.0025  -0.145    0.007    0.017    3.784E+00   -8.592E-01    5.510E-05    4.945E-04    9.936E-03
+   -2.0    0.014   -0.008   -0.0335  -0.008    0.014    3.966    3.897E+00   -8.860E-01    1.676E-07    1.355E-06    5.480E-04
+    0.0    0.016    0.128   -0.0643   0.128    0.016   -0.504    3.997E+00   -9.081E-01    4.321E-05    3.929E-04   -8.799E-03
+    2.0    0.023    0.271   -0.0969   0.272    0.013   -0.357    4.197E+00   -9.564E-01    1.945E-04    1.762E-03   -1.867E-02
+    4.0    0.035    0.421   -0.1311   0.422    0.006   -0.311    4.361E+00   -1.000E+00    4.686E-04    4.241E-03   -2.898E-02
+    6.0    0.053    0.576   -0.1667   0.578   -0.008   -0.289    4.487E+00   -1.039E+00    8.768E-04    7.931E-03   -3.964E-02
+    8.0    0.077    0.734   -0.2036   0.738   -0.026   -0.276    4.572E+00   -1.073E+00    1.426E-03    1.289E-02   -5.055E-02
+   10.0    0.108    0.895   -0.2416   0.900   -0.049   -0.269    4.578E+00   -1.093E+00    2.119E-03    1.916E-02   -6.162E-02
+   12.0    0.144    1.054   -0.2799   1.060   -0.078   -0.264    4.525E+00   -1.101E+00    2.938E-03    2.656E-02   -7.256E-02
+ Return to main program from M57O71
+1 END OF JOB.

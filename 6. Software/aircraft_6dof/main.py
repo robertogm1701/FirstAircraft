@@ -28,13 +28,13 @@ amod = {"alt_m" : alt_m,\
         "g_mps2" : g_mps2}
 
 ## Define vehicle
-vmod = spheres.BowlingBall()
+vmod = spheres.sphere()
 
 print(f"The analytical terminal velocity is {vmod['Vterm_mps']:.2f} m/s.")
 
 
 ## Initial Conditions
-u0_b_mps = 0.001
+u0_b_mps = 1e-10
 v0_b_mps = 0
 w0_b_mps = 0
 
@@ -43,12 +43,12 @@ q0_b_rps = 0
 r0_b_rps = 0
 
 phi0_rad = 0*math.pi/180
-theta0_rad = -90*math.pi/180
+theta0_rad = -180*math.pi/180
 psi0_rad = 0*math.pi/180
 
 px0_n_m = 0
 py0_n_m = 0
-pz0_n_m = -10000
+pz0_n_m = -30000/3.28
 
 ## Initial Conditions Array
 x0 = np.array([u0_b_mps, v0_b_mps, w0_b_mps, 
@@ -61,7 +61,7 @@ x0 = x0.transpose(); nx0 = x0.size
 
 ## Conditions
 t0_s = 0.0
-tf_s = 185.0
+tf_s = 30
 h_s = 0.01
 
 # Numerically Solve Governing Equations

@@ -1,0 +1,20 @@
+from datcom_tools import *
+
+txt = run_datcom(build_input(), "runs/baseline")
+check_for_errors(txt)
+t = parse_static_table(txt)
+print(list(t.keys()))
+print(t["ALPHA"])
+print(t["CL"])
+print(t["CD"])
+print(t["CM"])
+print(t["CN"])
+print(t["CA"])
+print(t["XCP"])
+print(t["CLA"])   # per radian, because of DERIV RAD
+print(t["CMA"])
+print(t["CYB"])
+print(t["CNB"])
+print(t["CLB"])
+print("-------------------")
+print(t["CMA"][0] / t["CLA"][0])   # static margin estimate: -Cma/CLa (positive = stable)
